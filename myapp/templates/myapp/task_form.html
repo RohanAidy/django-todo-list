@@ -1,0 +1,40 @@
+{% extends 'myapp/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+    {% if form.instance.pk %}Edit Task{% else %}Add New Task{% endif %} - To-Do List
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">
+            {% if form.instance.pk %}
+                <i class="fas fa-edit"></i> Edit Task
+            {% else %}
+                <i class="fas fa-plus"></i> Add New Task
+            {% endif %}
+        </h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            {% bootstrap_form form %}
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    {% if form.instance.pk %}
+                        <i class="fas fa-save"></i> Update Task
+                    {% else %}
+                        <i class="fas fa-plus"></i> Create Task
+                    {% endif %}
+                </button>
+                <a href="{% url 'task_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
